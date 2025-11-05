@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playlist Moodboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffc1e3 0%, #ffafcc 25%, #ffc8dd 50%, #ffb3d9 75%, #ffd6e8 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .music-notes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .note {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 30px;
+            animation: float 4s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.4;
+            }
+            50% {
+                transform: translateY(-30px) rotate(180deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(0) rotate(360deg);
+                opacity: 0.4;
+            }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            border-radius: 30px;
+            padding: 40px 30px;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            text-align: center;
+            color: #fff;
+            font-size: 32px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .link-btn {
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.4), rgba(255, 192, 203, 0.4));
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            border-radius: 15px;
+            padding: 18px 25px;
+            text-decoration: none;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .link-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(255, 182, 193, 0.4);
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.5), rgba(255, 192, 203, 0.5));
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .link-btn:active {
+            transform: translateY(-2px);
+        }
+
+        .icon {
+            font-size: 22px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 26px;
+            }
+            
+            .link-btn {
+                font-size: 16px;
+                padding: 15px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="music-notes" id="music-notes"></div>
+    
+    <div class="container">
+        <h1>🎵 Playlist Moodboard</h1>
+        <p class="subtitle">Pilih mood musik Anda hari ini</p>
+        
+        <div class="links">
+            <a href="https://youtu.be/8O-1qB-fxjc?si=4usMcWZ0JMrW2-SB" class="link-btn" target="_blank">
+                <span>Peace: Chill Playlist</span>
+                <span class="icon">⋆ 𐙚 ̊.</span>
+            </a>
+            
+            <a href="https://open.spotify.com/playlist/0D26yo5zHJix1oZEA1xcP5?si=Ysobq_3XRfSjY83hZRT8kg&pi=5S_vrAGGQxy9w" class="link-btn" target="_blank">
+                <span>Productivity: Study Playlist</span>
+                <span class="icon">࣪ ♪ ໑</span>
+            </a>
+            
+            <a href="https://youtu.be/KWyv_jaYvrg?si=M_pr9C7fDAe29sQx" class="link-btn" target="_blank">
+                <span>Beats: Workout Playlist</span>
+                <span class="icon">࣪ ♪ ໑</span>
+            </a>
+            
+            <a href="https://youtu.be/8YKJVx4qxcs?si=9vJi0vYTwJ4vRufJ" class="link-btn" target="_blank">
+                <span>Faith: Worship Playlist</span>
+                <span class="icon">⋆ 𐙚 ̊.</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const notesContainer = document.getElementById('music-notes');
+        const musicSymbols = ['♪', '♫', '♬', '♩', '♭', '♮', '♯', '𝄞'];
+        const numNotes = 25;
+
+        for (let i = 0; i < numNotes; i++) {
+            const note = document.createElement('div');
+            note.classList.add('note');
+            note.innerHTML = musicSymbols[Math.floor(Math.random() * musicSymbols.length)];
+            
+            note.style.left = Math.random() * 100 + '%';
+            note.style.top = Math.random() * 100 + '%';
+            note.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            note.style.animationDelay = Math.random() * 4 + 's';
+            note.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            
+            notesContainer.appendChild(note);
+        }
+    </script>
+</body>
+</html>
